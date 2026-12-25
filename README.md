@@ -3,6 +3,8 @@
 A React app for planning your day: tasks, routines, reminders and alarms, calendar
 connections, a focus timer and progress insights.
 
+**Live app: https://e2skm.github.io/Today_List/**
+
 ## Run it
 
 Needs Node.js 20.19+ or 22.12+.
@@ -15,25 +17,13 @@ Needs Node.js 20.19+ or 22.12+.
 Opening `index.html` by double-clicking does **not** work. Use the commands above,
 or put the `dist/` folder on a web host.
 
-## Put it online
+## Deploying
 
-`dist/` is a finished static site. Drag it onto https://app.netlify.com/drop, or deploy
-this project on Vercel, Cloudflare Pages or GitHub Pages. HTTPS is needed for
-notifications, offline use and "Install app" / "Add to Home Screen".
+Every push to `main` runs the tests, builds the app and publishes `dist/` to GitHub Pages
+(see `.github/workflows/deploy.yml`). In the repository, Settings > Pages > Source must be
+**GitHub Actions**.
 
-## Move your tasks from the old app
-
-The new app reads the old data automatically if it runs at the same web address.
-Otherwise, open the OLD app, press F12, choose Console and run:
-
-    const k = ['todoList','recurringTasks','dailyStats'];
-    const d = Object.fromEntries(k.map(n => [n, JSON.parse(localStorage.getItem(n)) ?? undefined]));
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(new Blob([JSON.stringify(d)]));
-    a.download = 'old-today-list.json';
-    a.click();
-
-Then in the new app: Settings > Restore backup.
+Tasks saved by the old version carry over automatically, because the web address is the same.
 
 ## Alerts: what works when
 
@@ -54,7 +44,7 @@ keep old events, depending on the calendar.
 2. APIs & Services > Library: enable **Google Calendar API**.
 3. Set up the OAuth consent screen (External) and add yourself as a test user.
 4. Credentials > Create credentials > OAuth client ID > **Web application**.
-5. Under Authorised JavaScript origins add `http://localhost:5173` and your live address.
+5. Under Authorised JavaScript origins add `http://localhost:5173` and `https://e2skm.github.io`.
 6. Paste the Client ID into Settings, or put it in `.env.local` (see `.env.example`).
 
 Before the public can use it, Google must verify your app (needs a privacy policy and domain).
